@@ -1,0 +1,188 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumfa Marvelous Albert - INS205 Assessment</title>
+
+    <style>
+        /* ==========================
+           GENERAL PAGE STYLING
+           ========================== */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8f4;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b6e4f;
+            font-size: 42px;
+        }
+
+        h2 {
+            color: #0b6e4f;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 5px;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        #send-btn {
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        #send-btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Heading -->
+    <h1>INS205 Assessment</h1>
+
+    <!-- About Me Section -->
+    <section>
+        <h2>About Me</h2>
+
+        <p>
+            My name is <strong>Kumfa Marvelous Albert</strong>, a 200 Level
+            Computer Science student of the University of Jos.
+            My matriculation number is <strong>UJ/2024/NS/0017</strong>.
+        </p>
+
+        <p>
+            I have always been fascinated by technology and how it can be used
+            to solve problems. Although I once considered studying Medicine and
+            Surgery because of how doctors helped me during a critical illness
+            when I was younger, I eventually chose Computer Science because of
+            my stronger passion for technology and innovation.
+        </p>
+
+        <p>
+            Areas of Computer Science that interest me include:
+        </p>
+
+        <ul>
+            <li>Software Development</li>
+            <li>Cybersecurity</li>
+            <li>Artificial Intelligence and Machine Learning</li>
+        </ul>
+
+        <p>
+            My hobbies include gaming, music production, coding,
+            watching movies and anime. Beyond technology, I am passionate
+            about creating music and hope to use it as a means of spreading
+            positive and faith-inspired messages.
+        </p>
+
+        <p>
+            Some words I often use are:
+            <strong>"Guess what"</strong>,
+            <strong>"Sweet"</strong>, and
+            <strong>"Cool"</strong>.
+        </p>
+    </section>
+
+    <!-- Course Section -->
+    <section>
+        <h2>About This Page</h2>
+
+        <p>
+            This webpage was created as part of the INS205 assessment.
+            It demonstrates the use of HTML5 semantic elements, CSS styling,
+            hyperlinks, and JavaScript.
+        </p>
+
+        <p>
+            Through my studies, I have learned that coding becomes much easier
+            when one is willing to practice consistently and stay focused.
+            I have also gained valuable knowledge in music production and
+            creative development during this period of my life.
+        </p>
+
+        <p>
+            This page serves as a simple personal profile while showcasing
+            some of the web development concepts taught in the course.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <h2>Contact Me</h2>
+
+        <p>
+            Click the button below to send me an email.
+        </p>
+
+        <a href="mailto:2024NS0017@unijos.edu.ng">
+            <button id="send-btn">Send Email</button>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        University of Jos | Department of Computer Science | 200 Level
+    </footer>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0017";
+
+        /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+</body>
+</html>
+```
